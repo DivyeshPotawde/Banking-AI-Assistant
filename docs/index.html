@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking AI Assistant · LangChain vs Custom RAG vs LangGraph</title>
+<meta name="description" content="A conversational banking assistant built three ways: LangChain, Custom RAG and LangGraph. Tool calling, intent detection, document RAG, OTP login, cheque-book and appointment workflows with human-in-the-loop approvals.">
+<meta property="og:title" content="Banking AI Assistant">
+<meta property="og:description" content="One banking assistant, three orchestration approaches: LangChain, Custom RAG and LangGraph.">
+<meta property="og:image" content="screenshots/03-chat-pipelines.png">
+<style>
+  :root{--navy:#09264b;--navy2:#123d70;--red:#d71920;--ink:#172b4d;--muted:#5b6b82;--bg:#f4f6fa;--card:#fff;--line:#dce3ed}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--navy2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-bottom:4px solid var(--red)}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  nav .brand{font-weight:800;letter-spacing:.5px}
+  nav a{color:#d7e5f5;text-decoration:none;margin-left:22px;font-size:15px}
+  nav a:hover{color:#fff}
+  .hero-body{padding:56px 0 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .hero h1{font-size:46px;line-height:1.1;margin:0 0 16px}
+  .hero p.lead{font-size:19px;color:#d7e5f5;margin:0 0 26px}
+  .btns a{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+  .hero img{width:100%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2)}
+  .badges{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:13px}
+  section{padding:56px 0}
+  section h2{font-size:30px;color:var(--navy);margin:0 0 8px}
+  section .sub{color:var(--muted);margin:0 0 30px;max-width:760px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{margin:0 0 8px;color:var(--navy2)}
+  .card ul{padding-left:18px;margin:8px 0 0}
+  .tag{display:inline-block;background:#eaf0f8;color:var(--navy2);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;margin-bottom:10px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shot img{width:100%;display:block}
+  .shot figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+  .shot figcaption b{color:var(--navy)}
+  figure{margin:0}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#eaf0f8;color:var(--navy)}
+  td.c,th.c{text-align:center}
+  code,pre{font-family:Consolas,Menlo,monospace}
+  pre{background:#0d1b2e;color:#e6edf7;padding:18px;border-radius:10px;overflow:auto;font-size:14px}
+  code.i{background:#eaf0f8;padding:1px 6px;border-radius:4px;font-size:13px}
+  .notice{background:#fff7e6;border:1px solid #ffd591;border-radius:10px;padding:16px 18px;color:#613400}
+  footer{background:var(--navy);color:#b7c7dc;padding:34px 0;margin-top:20px;text-align:center;font-size:14px}
+  footer a{color:#fff}
+  @media(max-width:860px){.hero-body,.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:34px}nav a{margin-left:14px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <div class="brand">🏦 Banking AI Assistant</div>
+      <div>
+        <a href="#pipelines">Pipelines</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#run">Run it</a>
+        <a href="https://github.com/DivyeshPotawde/Banking-AI-Assistant">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-body">
+      <div>
+        <h1>One banking assistant.<br>Three ways to build it.</h1>
+        <p class="lead">A conversational banking assistant implemented with <b>LangChain</b>, a <b>Custom RAG</b> stack and <b>LangGraph</b>, sharing one UI and one backend, so the trade-offs are visible in a running product.</p>
+        <div class="btns">
+          <a class="btn-primary" href="https://github.com/DivyeshPotawde/Banking-AI-Assistant">View source on GitHub</a>
+          <a class="btn-ghost" href="#run">Run it locally</a>
+        </div>
+        <div class="badges">
+          <span class="badge">Python 3.13</span><span class="badge">Streamlit</span><span class="badge">LangGraph</span>
+          <span class="badge">LangChain</span><span class="badge">FAISS + Chroma</span><span class="badge">MongoDB</span><span class="badge">Groq</span>
+        </div>
+      </div>
+      <img src="screenshots/05-emi-tool.png" alt="Chat showing a cited RAG answer and an EMI calculation">
+    </div>
+  </div>
+</header>
+
+<section id="pipelines">
+  <div class="wrap">
+    <h2>Three pipelines, same product</h2>
+    <p class="sub">Authentication, EMI, cheque-book and appointment logic are shared. Only the orchestration differs, which keeps the comparison fair.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag">Agent-driven</span><h3>LangChain</h3>
+        <p>An agent decides which tool to call. Chroma retriever with HuggingFace embeddings; seven tools covering document search, FAQ, EMI and banking operations.</p></div>
+      <div class="card"><span class="tag">Explicit control</span><h3>Custom RAG</h3>
+        <p>No orchestration framework. A direct Groq client, an LLM intent classifier with a rule-based fallback, docling and crawl4ai ingestion, four chunkers, FAISS and an MMR retriever.</p></div>
+      <div class="card"><span class="tag">State machine</span><h3>LangGraph</h3>
+        <p>Typed state, an LLM router with structured output, conditional edges, a grade-and-rewrite retrieval loop, native interrupts for approvals, and a MongoDB checkpointer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>What it can do</h2>
+    <p class="sub">Everything below is implemented and exercised by the test scripts in the repository.</p>
+    <div class="grid3">
+      <div class="card"><h3>💬 Conversation</h3><ul>
+        <li>Banking FAQ with follow-up context</li>
+        <li>Greetings and small talk</li>
+        <li>Multi-intent messages in one turn (LangGraph)</li>
+        <li>Scope guard refuses non-banking questions</li></ul></div>
+      <div class="card"><h3>📄 Document RAG</h3><ul>
+        <li>PDF, DOCX, PPTX, HTML, Markdown, TXT and URLs</li>
+        <li>4 chunking strategies, similarity and MMR retrieval</li>
+        <li>Answers cite file and page</li>
+        <li>Grader → rewrite → retry (max 2) → web fallback</li></ul></div>
+      <div class="card"><h3>🌐 Web search</h3><ul>
+        <li>DuckDuckGo fallback when documents don't help</li>
+        <li>Cites only URLs actually returned by the search</li>
+        <li>Invented URLs are stripped before display</li></ul></div>
+      <div class="card"><h3>🔐 Inline OTP login</h3><ul>
+        <li>Mobile → OTP → account choice, inside the chat</li>
+        <li>3 attempts, cancel at any step, 30-minute sessions</li>
+        <li>Savings, Current and Salary accounts</li>
+        <li>Ownership re-checked before every protected action</li></ul></div>
+      <div class="card"><h3>🏧 Banking tools</h3><ul>
+        <li>Balance and account details</li>
+        <li>Recent transactions (1–20)</li>
+        <li>Resolve "my current account balance" by account name</li>
+        <li>Refuses other people's account numbers</li></ul></div>
+      <div class="card"><h3>🧮 EMI calculator</h3><ul>
+        <li>Amount, rate and tenure from natural language</li>
+        <li>Monthly EMI, total interest, total repayment</li>
+        <li>Deterministic maths, not LLM arithmetic</li></ul></div>
+      <div class="card"><h3>📒 Cheque-book requests</h3><ul>
+        <li>1–100 leaves (default 25) on the chosen account</li>
+        <li>Explicit Yes/No confirmation before anything is written</li>
+        <li>Unique Request ID and status lookup</li></ul></div>
+      <div class="card"><h3>📅 Branch appointments</h3><ul>
+        <li>6 branches; guided branch → date → purpose → time</li>
+        <li>Or one sentence: "Pune, 10 Jan, 11 am, open an account"</li>
+        <li>Weekdays only, tomorrow to one month ahead</li>
+        <li>Slots 10, 11, 12, 2, 3, 4 (1 PM lunch break)</li>
+        <li>Banking-related purposes only</li></ul></div>
+      <div class="card"><h3>🛡️ Reliability</h3><ul>
+        <li>Idempotent writes via unique <code class="i">op_id</code> indexes</li>
+        <li>Resumable, checkpointed conversations</li>
+        <li>Bounded loops and recursion limit</li>
+        <li>Keyword routing keeps tools working when the LLM is rate-limited</li></ul></div>
+    </div>
+
+    <h2 style="margin-top:44px">Feature matrix</h2>
+    <p class="sub">What each pipeline supports.</p>
+    <table>
+      <tr><th>Capability</th><th class="c">LangChain</th><th class="c">Custom RAG</th><th class="c">LangGraph</th></tr>
+      <tr><td>FAQ with follow-up context</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Document Q&amp;A with citations</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>EMI calculator</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>OTP login, balance, details, transactions</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Cheque-book request and status</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Appointment booking</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Reads both Chroma and FAISS</td><td class="c">–</td><td class="c">–</td><td class="c">✅</td></tr>
+      <tr><td>Grader, query rewrite, retry loop</td><td class="c">–</td><td class="c">–</td><td class="c">✅</td></tr>
+      <tr><td>Web-search fallback with verified citations</td><td class="c">–</td><td class="c">–</td><td class="c">✅</td></tr>
+      <tr><td>Multi-intent in one message</td><td class="c">–</td><td class="c">–</td><td class="c">✅</td></tr>
+      <tr><td>Native interrupt / resume + checkpointer</td><td class="c">–</td><td class="c">–</td><td class="c">✅</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Captured from the running application using the demo customer.</p>
+    <div class="grid2">
+      <figure class="shot"><img src="screenshots/03-chat-pipelines.png" alt="Pipeline selector" loading="lazy"><figcaption><b>Choose a pipeline.</b> Each keeps its own history.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/04-rag-citation.png" alt="RAG answer with citation" loading="lazy"><figcaption><b>Document RAG</b> with source and page citation.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/05-emi-tool.png" alt="EMI tool" loading="lazy"><figcaption><b>Tool calling:</b> EMI from natural language.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/06-login-prompt.png" alt="Login prompt" loading="lazy"><figcaption><b>Protected question</b> starts the inline login.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/07-balance-after-login.png" alt="Balance after login" loading="lazy"><figcaption><b>OTP verified</b>, account chosen, balance returned.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/08-cheque-book-confirmation.png" alt="Cheque book confirmation" loading="lazy"><figcaption><b>Human-in-the-loop</b> confirmation before any write.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/09-appointment-flow.png" alt="Appointment flow" loading="lazy"><figcaption><b>Appointment booking</b> across six branches.</figcaption></figure>
+      <figure class="shot"><img src="screenshots/02-upload-custom-rag.png" alt="Custom RAG upload" loading="lazy"><figcaption><b>Custom RAG ingestion:</b> files or web URLs.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="run" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Run it locally</h2>
+    <p class="sub">Needs Python 3.13, MongoDB and a free <a href="https://console.groq.com/keys">Groq API key</a>.</p>
+<pre>git clone https://github.com/DivyeshPotawde/Banking-AI-Assistant.git
+cd Banking-AI-Assistant
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+playwright install chromium
+
+copy .env.example .env        # then set GROQ_API_KEY
+python -m scripts.seed_bank_data
+python migrate_accounts.py --apply
+
+streamlit run streamlit_app\main.py</pre>
+    <p>Demo login: mobile <code class="i">9876543210</code>, OTP <code class="i">123456</code>. Choose <b>LangGraph</b> in the Chat Pipeline switch and try <i>"show me my balance"</i>, <i>"I need a cheque book"</i> or <i>"book me an appointment"</i>.</p>
+    <div class="notice"><b>Why isn't there a hosted demo here?</b> GitHub Pages serves static files only, and this app needs a Python server and a database. This page is the project showcase; the live app runs locally in a couple of minutes using the steps above.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="notice"><b>Disclaimer.</b> An independent portfolio project, <b>not affiliated with or endorsed by Bank of America</b>. The name and styling provide a realistic demo context only. All customers, accounts and transactions are synthetic data from the repository's seed scripts. Loan figures are estimates, and the demo OTP is not real authentication.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built by <b>Divyesh Potawde</b> · <a href="https://github.com/DivyeshPotawde/Banking-AI-Assistant">Source code</a></div>
+</footer>
+
+</body>
+</html>

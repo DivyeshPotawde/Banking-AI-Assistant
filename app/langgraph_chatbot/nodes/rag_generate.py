@@ -33,7 +33,9 @@ _SYSTEM_DOCS = (
     "source filename and page when you use a fact. If PREVIOUS "
     "CONVERSATION is supplied, resolve pronouns and short follow-ups "
     "('explain more', 'add two points') against the latest answer, but "
-    "still only use facts from CONTEXT.\n\n" + _SCOPE_RULE
+    "still only use facts from CONTEXT. Cite each distinct source and "
+    "page at most ONCE per answer; never repeat the same citation.\n\n"
+    + _SCOPE_RULE
 )
 
 _SYSTEM_WEB = (
