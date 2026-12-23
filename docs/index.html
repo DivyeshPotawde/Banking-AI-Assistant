@@ -94,7 +94,7 @@
     <p class="sub">Authentication, EMI, cheque-book and appointment logic are shared. Only the orchestration differs, which keeps the comparison fair.</p>
     <div class="grid3">
       <div class="card"><span class="tag">Agent-driven</span><h3>LangChain</h3>
-        <p>An agent decides which tool to call. Chroma retriever with HuggingFace embeddings; seven tools covering document search, FAQ, EMI and banking operations.</p></div>
+        <p>An agent decides which tool to call. Chroma retriever with HuggingFace embeddings; three always-on tools (document search, FAQ, EMI) plus five banking tools that unlock after login.</p></div>
       <div class="card"><span class="tag">Explicit control</span><h3>Custom RAG</h3>
         <p>No orchestration framework. A direct Groq client, an LLM intent classifier with a rule-based fallback, docling and crawl4ai ingestion, four chunkers, FAISS and an MMR retriever.</p></div>
       <div class="card"><span class="tag">State machine</span><h3>LangGraph</h3>
