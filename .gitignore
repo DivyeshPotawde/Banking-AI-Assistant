@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------
+# Secrets - NEVER commit these
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Timestamped file backups made during development. They contain
+# copies of .env (API keys), so they must stay local.
+.langgraph_backups/
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Local data generated at runtime (rebuild by ingesting documents)
+# ---------------------------------------------------------------
+chroma_db/
+custom_vector_db/
+storage/
+database_backups/
+
+# Scratch files
+*.log
+*.tmp
+login_section.txt
+session_initialization.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Stray 0-byte file literally named "config.py[D" ("[[]" escapes the bracket)
+config.py[[]D

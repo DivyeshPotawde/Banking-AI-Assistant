@@ -1,0 +1,65 @@
+# LangChain Framework
+langchain==1.5.0
+langchain-google-genai==4.5.0
+langchain-text-splitters==1.1.3
+langchain-chroma==1.1.0
+
+# Frontend
+streamlit==1.67.0
+
+# MongoDB
+pymongo==4.20.0
+
+# Document Processing
+pypdf
+
+# Environment Configuration
+python-dotenv
+
+# Password Security
+bcrypt
+
+# Testing
+pytest
+
+# ------------------------------------------------------------------
+# Custom RAG pipeline (parallel to the LangChain pipeline above)
+# ------------------------------------------------------------------
+
+# Direct Groq SDK (no LangChain wrapper)
+groq
+
+# Document ingestion
+docling
+crawl4ai
+
+# Embedding model (local, no LangChain wrapper)
+sentence-transformers
+
+# Vector store
+faiss-cpu
+
+# Numerics for MMR / similarity math
+numpy
+
+# ------------------------------------------------------------------
+# LangGraph pipeline (third pipeline, parallel to the two above)
+# ------------------------------------------------------------------
+
+# MongoDB-backed checkpointer for LangGraph.
+# langgraph itself is pulled transitively by langchain==1.5.0.
+langgraph-checkpoint-mongodb==0.5.1
+
+# Web search for the RAG fallback path.
+ddgs==9.16.1
+
+# ------------------------------------------------------------------
+# Packages imported by the code but previously missing from this file
+# (a fresh clone would crash on startup without them)
+# ------------------------------------------------------------------
+langchain-groq==1.2.1
+langchain-huggingface==1.2.3
+python-dateutil
+
+# Only needed to regenerate README screenshots (scripts/capture_screenshots.py)
+playwright
